@@ -16,23 +16,4 @@ document.querySelectorAll("[data-service]").forEach(link => link.addEventListene
   if (select) select.value = link.dataset.service;
 }));
 document.querySelector("#year").textContent = new Date().getFullYear();
-
-document.querySelector("#enquiryForm")?.addEventListener("submit", event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const data = new FormData(form);
-  const subject = `Website enquiry: ${data.get("service")}`;
-  const body = [
-    `Name: ${data.get("name")}`,
-    `Email: ${data.get("email")}`,
-    `Phone: ${data.get("phone") || "Not provided"}`,
-    `Service: ${data.get("service")}`,
-    "",
-    "Message:",
-    data.get("message")
-  ].join("\n");
-  const businessEmail = "johnosheaess@gmail.com";
-  const status = document.querySelector("#formStatus");
-  window.location.href = `mailto:${businessEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  status.textContent = "Your email application should open with the enquiry prepared. Please send it from your email application.";
 });
